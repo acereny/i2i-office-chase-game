@@ -107,7 +107,7 @@ function PhotoHead({ url }) {
   )
 }
 
-function Character({ name, positionRef, bodyColor, headColor, faceUrl }) {
+function Character({ name, positionRef, bodyColor, headColor, faceUrl, speech }) {
   const group = useRef()
 
   useFrame(() => {
@@ -129,6 +129,11 @@ function Character({ name, positionRef, bodyColor, headColor, faceUrl }) {
       <TextSprite position={[0, 1.58, 0]} scale={[1.4, 0.35, 1]} color="#073d55">
         {name}
       </TextSprite>
+      {speech && (
+        <TextSprite position={[0.46, 2.0, 0]} scale={[2.2, 0.52, 1]} color="#0b7f83" background="rgba(255,255,255,0.88)">
+          {speech}
+        </TextSprite>
+      )}
     </group>
   )
 }
@@ -523,6 +528,7 @@ function GameScene({ runnerName, chaserName, status, onGameOver, onScore, onRest
         bodyColor="#0b7f83"
         headColor="#cfefff"
         faceUrl={FACE_URLS[displayedChaserName] || null}
+        speech={rolesSwapped ? 'Muratçım kaçmasana' : null}
       />
       <TextSprite position={[0, 2.15, 16.2]} scale={[4.1, 0.7, 1]} color="#073d55" background="rgba(255,255,255,0.72)">
         Bahceden ofise gir, Space ile zipla
@@ -602,6 +608,17 @@ export default function App() {
         )}
         <div className="score">Skor: {score}</div>
       </section>
+
+      {status === 'active' && rolesSwapped && (
+        <div className="heart-layer" aria-hidden="true">
+          <span>♥</span>
+          <span>♥</span>
+          <span>♥</span>
+          <span>♥</span>
+          <span>♥</span>
+          <span>♥</span>
+        </div>
+      )}
 
       {status !== 'active' && (
         <section className="menu-panel">
